@@ -2,7 +2,7 @@
 
 <!-- x-summary: 「明日はたこ合わせしよ!!」と約束した翌日、うさぎだけがイカで来た。ちいかわのイカスーツ・たこスーツの3話を借りて、ステートレスとステートフルの違いを書きました。セッションが Cloud Run で消える理由と、状態の置き場所の3パターンまで -->
 
-<!-- og-image: https://blog.kinolab.work/ogp.png -->
+<!-- og-image: https://raw.githubusercontent.com/NaoyaKinoshita/llm-agent-digest/main/chiikawa/images/2026-11-30_chiikawa-stateless/01-ika-de-kita.png -->
 
 こんにちは！
 
