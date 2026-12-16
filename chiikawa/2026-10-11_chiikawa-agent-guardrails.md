@@ -2,8 +2,6 @@
 
 <!-- x-summary: ちいかわの草むしり検定・なんとかバニア・黒い流れ星を入口に、AIエージェントをプロンプトではなくコードで守る話を書きました。500個の指示で最良のモデルでも正確さ68%という研究から、同じ一日を繰り返すエージェントを Python で止めるところまで -->
 
-<!-- og-image: https://raw.githubusercontent.com/NaoyaKinoshita/llm-agent-digest/main/chiikawa/images/2026-10-11_chiikawa-agent-guardrails/01-nantokanare.png -->
-
 こんにちは。ちいかわが好きなエンジニアです。
 
 AIエージェントを作っていると、プロンプトがだんだん長くなっていきます。
@@ -126,10 +124,9 @@ flowchart LR
 
 そして、脱出のきっかけになった物理的な一撃がこちらです。
 
-![ハチワレが前のめりになって、地面のペットボトルの蓋を転がしている。蓋は「ゴロゴロ」と音を立てて転がっていき、その先には網を持った黒い魔女がいる。ハチワレのふきだしは「なんとかなれッ」](https://raw.githubusercontent.com/NaoyaKinoshita/llm-agent-digest/main/chiikawa/images/2026-10-11_chiikawa-agent-guardrails/01-nantokanare.png)
+<blockquote class="twitter-tweet"><a href="https://x.com/ngnchiikawa/status/1278728805192851465">ちいかわ公式X（@ngnchiikawa）の投稿を見る</a></blockquote>
 
-> 出典: ナガノ『ちいかわ』ちいかわ公式X（@ngnchiikawa）投稿
-> <https://x.com/ngnchiikawa/status/1278728805192851465> より引用
+*↑ ちいかわ公式X（@ngnchiikawa）の投稿。取り上げるのは、ハチワレが前のめりになってペットボトルの蓋を転がし、その先に網を持った黒い魔女がいるコマです。ふきだしは「なんとかなれッ」。*
 
 このコマで好きなのは、ハチワレのセリフです。**「なんとかなれッ」**。
 
@@ -154,10 +151,9 @@ flowchart LR
 
 ### 「それって『ループ』してるって事!?」
 
-![ハチワレが「それって…『ループ』してるって事!?」と驚いている。向かいのちいかわは「ウンッウン!!」と必死にうなずいていて、まわりに「コクコク」と描き文字がある](https://raw.githubusercontent.com/NaoyaKinoshita/llm-agent-digest/main/chiikawa/images/2026-10-11_chiikawa-agent-guardrails/02-loop.png)
+<blockquote class="twitter-tweet"><a href="https://x.com/ngnchiikawa/status/1497642068444782593">ちいかわ公式X（@ngnchiikawa）の投稿を見る</a></blockquote>
 
-> 出典: ナガノ『ちいかわ』ちいかわ公式X（@ngnchiikawa）投稿
-> <https://x.com/ngnchiikawa/status/1497642068444782593> より引用
+*↑ ちいかわ公式X（@ngnchiikawa）の投稿。取り上げるのは、ハチワレが「それって…『ループ』してるって事!?」と驚き、向かいのちいかわが「ウンッウン!!」と必死にうなずいているコマです。*
 
 このコマ、ハチワレが**状況に名前をつけた瞬間**なんです。
 
@@ -324,4 +320,4 @@ wandering_llm  → 停止: max_steps（ツール呼び出し8回）
 
 今日も明日も、ループしていたら外から言ってあげましょう。「それって『ループ』してるって事!?」
 
-*(※本記事は**非公式のファンコンテンツ**です。『ちいかわ』に関する権利は権利者に帰属し、当サイトは権利者・関係各社とは一切関係ありません。掲載した画像は、論評の対象として著作権法第32条に基づき、場面ごとに1コマずつ引用したものであり、セリフの引用も論評に必要な範囲に限っています。作品の全体はぜひ[公式X](https://x.com/ngnchiikawa)や単行本でお楽しみください。論文・記事の内容は2026年10月11日時点で確認したものです。記載の会社名・製品名は各社の商標または登録商標です。)*
+*(※本記事は**非公式のファンコンテンツ**です。『ちいかわ』に関する権利は権利者に帰属し、当サイトは権利者・関係各社とは一切関係ありません。作中の場面は、ちいかわ公式Xの投稿を埋め込みで紹介しており、コマの画像は当サイトには掲載していません。セリフの引用は、論評に必要な範囲に限っています。作品の全体はぜひ[公式X](https://x.com/ngnchiikawa)や単行本でお楽しみください。論文・記事の内容は2026年10月11日時点で確認したものです。記載の会社名・製品名は各社の商標または登録商標です。)*
