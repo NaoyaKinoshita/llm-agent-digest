@@ -33,7 +33,7 @@ SCENES = ("おやつ", "おつまみ", "仕事の合間", "贈り物")
 PRODUCTS: list[dict[str, Any]] = [
     {
         "product_id": "OKK-001",
-        "product_name": "定番ザクザクおかき",
+        "product_name": "ボリボリおかき",
         "flavor_category": "醤油系",
         "texture_type": "ザクザク",
         "price_yen": 280,

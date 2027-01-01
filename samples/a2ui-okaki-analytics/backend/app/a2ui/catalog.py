@@ -52,7 +52,7 @@ def build_a2ui_examples() -> list[list[Any]]:
                         "id": "insight",
                         "component": "Callout",
                         "title": "味バランスのポイント",
-                        "body": "定番ザクザクおかきは5項目すべて3点前後でバランスのよい味わいです。",
+                        "body": "ボリボリおかきは5項目すべて3点前後でバランスのよい味わいです。",
                         "tone": "insight",
                     },
                     {
@@ -96,7 +96,7 @@ def build_a2ui_examples() -> list[list[Any]]:
                     {
                         "id": "radar1",
                         "component": "RadarChart",
-                        "title": "定番ザクザクおかきの味パラメータ",
+                        "title": "ボリボリおかきの味パラメータ",
                         "dataset": {"@path": "/datasets/a1b2c3d4"},
                         "xKey": "商品名",
                         "yKeys": ["歯ごたえ", "塩味", "醤油の香ばしさ", "旨味", "後味"],

@@ -132,7 +132,7 @@ pnpm dev
 
 リクエストボディ:
 ```json
-{ "question": "定番ザクザクおかきの味をレーダーチャートで見せて", "session_id": null }
+{ "question": "ボリボリおかきの味をレーダーチャートで見せて", "session_id": null }
 ```
 
 レスポンス（`text/event-stream`）:
