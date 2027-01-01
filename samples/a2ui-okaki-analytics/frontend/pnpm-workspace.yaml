@@ -1,0 +1,6 @@
+# @a2ui/web_core@0.19.1 が zod v3（^3.25.76）に依存しているため、zod <4.6.6 の High 脆弱性
+# （GHSA-mrhx-c7xc-m3w5: 巨大な制約付きコレクションの検証時のメモリ消費）が検出される。
+# このサンプルはローカルの検証済み API 応答のみを扱うため一時的に無視する。上流が zod v4 へ移行したら削除する。
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrhx-c7xc-m3w5

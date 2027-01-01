@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+
+  --color-accent: #1f6b4f;
+  --color-accent-dark: #154a37;
+  --color-accent-soft: #e2ede6;
+
+  --color-ink: #14201a;
+  --color-ink-sub: #4a5a51;
+
+  --color-line: #e1e8e3;
+  --color-line-soft: #edf1ee;
+  --color-line-strong: #cfdcd3;
+
+  --color-canvas: #f5f7f3;
+  --color-alert: #c2410c;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+}
