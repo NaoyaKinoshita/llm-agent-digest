@@ -220,7 +220,8 @@ def execute_sql(query: str, tool_context: ToolContext) -> dict[str, Any]:
             f"問い合わせに失敗しました。SQL を直して実行し直してください: {e}"
         )
 
-    result_id = uuid.uuid4().hex[:RESULT_ID_LENGTH]
+    # 数字だけの ID は A2UI のデータモデルで配列の添字と解釈され失敗し得るため、英字で始める
+    result_id = f"a{uuid.uuid4().hex[: RESULT_ID_LENGTH - 1]}"
     tool_context.state[f"{QUERY_RESULT_STATE_PREFIX}{result_id}"] = {
         "query": query,
         "columns": columns,

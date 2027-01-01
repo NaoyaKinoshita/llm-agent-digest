@@ -6,6 +6,7 @@ export type ChartType = "bar" | "pie" | "radar" | "table";
 
 export type Row = Record<string, unknown>;
 
+/** updateDataModel で /datasets/<result_id> に届く BigQuery の結果 */
 export type Dataset = {
   columns: string[];
   rows: Row[];
@@ -16,7 +17,6 @@ export type Dataset = {
 export type ChatEvent =
   | { event: "phase"; data: { phase: ChatPhase } }
   | { event: "a2ui"; data: { messages: ProcessableMessage[] } }
-  | { event: "dataset"; data: Dataset & { result_id: string } }
   | { event: "text"; data: { text: string } }
   | { event: "error"; data: { message: string } }
   | { event: "done"; data: { session_id: string } };
@@ -27,7 +27,6 @@ export type AssistantMessage = {
   role: "assistant";
   text: string;
   a2uiMessages: ProcessableMessage[];
-  datasets: Record<string, Dataset>;
 };
 
 export type ChatMessage = UserMessage | AssistantMessage;

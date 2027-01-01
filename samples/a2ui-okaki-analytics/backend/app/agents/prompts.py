@@ -66,7 +66,7 @@ COMPOSER_INSTRUCTION = """
 
 <constraints>
 - 各チャートおよびKpiCardのdatasetには生データを書かず、必ず $/datasets/<result_id> のパス参照だけを指定してください。
-- updateDataModelで /datasets/ 配下にデータを直接入れないでください（実データはサーバーから SSE の dataset イベントで配信します）。
+- updateDataModelで /datasets/ 配下にデータを直接入れないでください（実データはサーバーのプログラムが追加します）。
 - xKey / yKeys / commaKeys / valueKey / labelKeyには、data_agentが返却したcolumnsにある名前だけを使ってください。
 - send_a2ui_json_to_client が error を返したら、エラー内容に従って直して呼び直してください。
 - 説明にSQL・テーブル名・英語の列名を書かないでください。

@@ -8,21 +8,15 @@ import {
 } from "@a2ui/web_core";
 import { useEffect, useState } from "react";
 
-import type { Dataset } from "../types";
 import { analyticsCatalog } from "./catalog";
-import { A2UI_DATASET_PATH_PREFIX, A2UI_PROTOCOL_VERSION } from "./const";
 
-type A2uiMessageViewProps = {
-  messages: ProcessableMessage[];
-  datasets: Record<string, Dataset>;
-};
+type A2uiMessageViewProps = { messages: ProcessableMessage[] };
 
 /**
- * SSE で届いた A2UI v1.0 メッセージと dataset を MessageProcessor に流し込んで描画する。
- * 1) createSurface / updateComponents を処理してレイアウトを生成
- * 2) updateDataModel で実データを /datasets/<result_id> へ注入
+ * サーバーから届いた A2UI v1.0 メッセージ（createSurface / updateComponents / updateDataModel）を
+ * MessageProcessor に流し込んで描画する。
  */
-export function A2uiMessageView({ messages, datasets }: A2uiMessageViewProps) {
+export function A2uiMessageView({ messages }: A2uiMessageViewProps) {
   const [surfaces, setSurfaces] = useState<
     SurfaceModel<ReactCatalogComponent>[]
   >([]);
@@ -34,27 +28,14 @@ export function A2uiMessageView({ messages, datasets }: A2uiMessageViewProps) {
     ]);
     try {
       processor.processMessages(messages);
-      const created = [...processor.model.surfacesMap.values()];
-      processor.processMessages(
-        created.flatMap((surface) =>
-          Object.entries(datasets).map(([resultId, value]) => ({
-            version: A2UI_PROTOCOL_VERSION,
-            updateDataModel: {
-              surfaceId: surface.id,
-              path: `${A2UI_DATASET_PATH_PREFIX}${resultId}`,
-              value,
-            },
-          })),
-        ),
-      );
-      setSurfaces(created);
+      setSurfaces([...processor.model.surfacesMap.values()]);
       setFailed(false);
     } catch (e: unknown) {
       console.warn("A2UI surface render failed:", e);
       setFailed(true);
     }
     return () => processor.dispose();
-  }, [messages, datasets]);
+  }, [messages]);
 
   if (failed) {
     return (

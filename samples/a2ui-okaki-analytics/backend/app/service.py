@@ -11,6 +11,8 @@ from google.genai import types
 from .a2ui import extract_dataset_result_ids
 from .agents import composer_agent
 from .const import (
+    A2UI_DATASET_PATH_PREFIX,
+    A2UI_PROTOCOL_VERSION,
     A2UI_TOOL_NAME,
     A2UI_VALIDATED_JSON_KEY,
     APP_NAME,
@@ -29,6 +31,33 @@ def _sse(event: str, data: dict[str, Any]) -> str:
     return f"event: {event}\ndata: {payload}\n\n"
 
 
+def _data_model_messages(
+    messages: list[dict[str, Any]], datasets: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """BigQuery の結果を各 Surface の /datasets/<result_id> に入れる updateDataModel を作る。"""
+    surface_ids = [
+        message["createSurface"]["surfaceId"]
+        for message in messages
+        if "createSurface" in message
+    ]
+    return [
+        {
+            "version": A2UI_PROTOCOL_VERSION,
+            "updateDataModel": {
+                "surfaceId": surface_id,
+                "path": f"{A2UI_DATASET_PATH_PREFIX}{result_id}",
+                "value": {
+                    "columns": data["columns"],
+                    "rows": data["rows"],
+                    "truncated": data["truncated"],
+                },
+            },
+        }
+        for surface_id in surface_ids
+        for result_id, data in datasets.items()
+    ]
+
+
 async def _ensure_session(session_id: str | None):
     if session_id:
         existing = await runner.session_service.get_session(
@@ -43,10 +72,9 @@ async def _ensure_session(session_id: str | None):
 
 
 async def stream_chat(question: str, session_id: str | None) -> AsyncIterator[str]:
-    """質問を composer_agent で処理し、phase / a2ui / dataset / text / done / error の SSE 文字列を流す。"""
+    """質問を composer_agent で処理し、phase / a2ui / text / done / error の SSE 文字列を流す。"""
     has_a2ui = False
     results: dict[str, dict[str, Any]] = {}
-    sent_result_ids: set[str] = set()
     texts: list[str] = []
     phase = "reading"
 
@@ -126,22 +154,10 @@ async def stream_chat(question: str, session_id: str | None) -> AsyncIterator[st
                         logger.warning("missing dataset ids: %s", missing_ids)
                         continue
 
-                    yield _sse("a2ui", {"messages": raw_messages})
+                    # 数値の書き間違いを防ぐため、実データは LLM ではなくここで付ける
+                    data_messages = _data_model_messages(raw_messages, resolved)
+                    yield _sse("a2ui", {"messages": [*raw_messages, *data_messages]})
                     has_a2ui = True
-                    for rid, data in resolved.items():
-                        if rid in sent_result_ids:
-                            continue
-
-                        sent_result_ids.add(rid)
-                        yield _sse(
-                            "dataset",
-                            {
-                                "result_id": rid,
-                                "columns": list(data.get("columns") or []),
-                                "rows": list(data.get("rows") or []),
-                                "truncated": bool(data.get("truncated")),
-                            },
-                        )
                     continue
 
                 if part.text and not part.thought:

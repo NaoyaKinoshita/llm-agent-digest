@@ -15,10 +15,7 @@ export function MessageList({ messages }: MessageListProps) {
     ) : (
       <div key={i} className="flex flex-col gap-3">
         {message.a2uiMessages.length > 0 && (
-          <A2uiMessageView
-            messages={message.a2uiMessages}
-            datasets={message.datasets}
-          />
+          <A2uiMessageView messages={message.a2uiMessages} />
         )}
         {message.text && (
           <p className="m-0 whitespace-pre-wrap text-[15px] leading-[1.8]">

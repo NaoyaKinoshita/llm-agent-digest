@@ -11,8 +11,7 @@ React (@a2ui/react + Recharts)
   ▼
 FastAPI (InMemoryRunner)
   ├─ event: phase    ("reading" -> "fetching" -> "charting")
-  ├─ event: a2ui     (createSurface / updateComponents の構造 JSON のみ)
-  ├─ event: dataset  (result_id ごとの行データ本体)
+  ├─ event: a2ui     (createSurface / updateComponents / updateDataModel)
   ├─ event: text     (A2UI が出なかった場合の説明文)
   └─ event: done     (session_id)
   │
@@ -34,7 +33,7 @@ LLM に BigQuery の全行をそのまま渡して A2UI JSON を生成させる�
 1. **`data_agent` の `execute_sql()`** がクエリ結果を ADK の `tool_context.state["query_result:<result_id>"]` に退避し、LLM には `result_id`・列名・先頭 5 行だけ返します。
 2. **`composer_agent`** は「UI 設計図（`createSurface` / `updateComponents`）」とデータ参照パス `$/datasets/<result_id>` だけを生成します。
 3. **検証コールバック（`after_tool_callback`）** が `result_id` の実在・列名・`updateDataModel` 禁止をチェックし、不正なら `skip_summarization=False` へ戻して LLM に修正再試行させます。
-4. **FastAPI SSE** が検証済みの `a2ui` イベントと `dataset` イベント（実データ）を別々に配信し、**React** が `@a2ui/react` の `updateDataModel` で `/datasets/<result_id>` へ注入して描画します。
+4. **サーバーのプログラム（`service.py`）** が、検証済みのメッセージに実データ入りの `updateDataModel`（`/datasets/<result_id>`）を足して `a2ui` イベントで配信します。**React** は届いたメッセージを `@a2ui/react` でそのまま処理して描画します。
 
 ## ディレクトリ構成
 
@@ -139,8 +138,7 @@ pnpm dev
 | event | data 例 | 説明 |
 |---|---|---|
 | `phase` | `{"phase": "reading" \| "fetching" \| "charting"}` | 現在の処理段階 |
-| `a2ui` | `{"messages": [...]}` | 検証済み A2UI v1.0 メッセージ配列（構造のみ） |
-| `dataset` | `{"result_id": "a1b2c3d4", "columns": [...], "rows": [...], "truncated": false}` | `$/datasets/<result_id>` に注入する実データ |
+| `a2ui` | `{"messages": [...]}` | A2UI v1.0 メッセージ配列。LLM が作った検証済みの構造と、サーバーが足した実データ（`updateDataModel`） |
 | `text` | `{"text": "..."}` | A2UI が出力されなかった場合の通常テキスト応答 |
 | `error` | `{"message": "..."}` | エラー発生時のメッセージ |
 | `done` | `{"session_id": "..."}` | 1 往復の完了通知（次回以降の質問に引き継ぐ） |

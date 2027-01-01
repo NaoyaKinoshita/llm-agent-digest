@@ -24,7 +24,8 @@ TABLE_PATTERN = (
     r"[a-z][a-z0-9-]{4,28}[a-z0-9]\.[A-Za-z0-9_]{1,1024}\.[A-Za-z0-9_$-]{1,1024}"
 )
 
-# --- A2UI v1.0 定数（frontend/src/a2ui/const.ts と揃える） ---
+# --- A2UI v1.0 定数 ---
+# A2UI_CATALOG_ID と STANDARD_LAYOUT_COMPONENTS は frontend/src/a2ui/const.ts と揃える
 A2UI_PROTOCOL_VERSION = "1.0"
 A2UI_CATALOG_ID = "urn:sample-app:analytics:v1"
 A2UI_DATASET_PATH_PREFIX = "/datasets/"

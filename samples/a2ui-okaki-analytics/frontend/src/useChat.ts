@@ -39,13 +39,6 @@ export function useChat() {
           a2uiMessages: [...answer.a2uiMessages, ...data.messages],
         }));
         break;
-      case "dataset": {
-        const { result_id, ...dataset } = data;
-        updateAnswer((answer) => ({
-          datasets: { ...answer.datasets, [result_id]: dataset },
-        }));
-        break;
-      }
       case "text":
         updateAnswer(() => ({ text: data.text }));
         break;
@@ -65,7 +58,7 @@ export function useChat() {
     setMessages((prev) => [
       ...prev,
       { role: "user", text: question },
-      { role: "assistant", text: "", a2uiMessages: [], datasets: {} },
+      { role: "assistant", text: "", a2uiMessages: [] },
     ]);
     setPhase("reading");
     setError(null);

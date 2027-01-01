@@ -13,7 +13,7 @@ import { KpiCard } from "../components/KpiCard";
 import type { Dataset } from "../types";
 import { A2UI_CATALOG_ID, STANDARD_LAYOUT_COMPONENTS } from "./const";
 
-/** /datasets/<result_id> の値。A2uiMessageView が注入するまでは null（読み込み中） */
+/** /datasets/<result_id> の値。updateDataModel が届くまでは null（読み込み中） */
 const toDataset = (value: unknown) => (value ?? null) as Dataset | null;
 
 const BarChartApi = {
