@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+keys/
+*.pem
+*.key
+Dockerfile
+README.md
+.dockerignore
+.gcloudignore

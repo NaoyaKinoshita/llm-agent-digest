@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+tests/
+.env*
+keys/
+*.pem
+*.key
+Dockerfile
+README.md
+.dockerignore
+.gcloudignore

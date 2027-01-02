@@ -1,0 +1,8 @@
+# frontend と backend のイメージのビルド。deploy.sh が使う
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}", "."]
+images: ["${_IMAGE}"]
+options:
+  # ビルド用のサービスアカウントを指定するときに要る
+  logging: CLOUD_LOGGING_ONLY

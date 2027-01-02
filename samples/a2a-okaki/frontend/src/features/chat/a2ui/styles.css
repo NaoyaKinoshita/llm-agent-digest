@@ -1,0 +1,42 @@
+/* @a2ui/web_core 標準カタログのデザイントークンを既存テーマ（index.css）に揃える */
+:root {
+  --a2ui-color-primary: #1f6b4f;
+  --a2ui-color-primary-hover: #154a37;
+  --a2ui-color-primary-dark: #154a37;
+  --a2ui-color-primary-light: #e2ede6;
+  --a2ui-color-on-primary: #ffffff;
+  --a2ui-color-secondary: #e2ede6;
+  --a2ui-color-secondary-hover: #cfdcd3;
+  --a2ui-color-secondary-dark: #cfdcd3;
+  --a2ui-color-secondary-light: #f5f7f3;
+  --a2ui-color-on-secondary: #14201a;
+  --a2ui-color-surface: #ffffff;
+  --a2ui-color-on-surface: #14201a;
+  --a2ui-color-background: transparent;
+  --a2ui-color-on-background: #14201a;
+  --a2ui-color-border: #e1e8e3;
+  --a2ui-border-radius: 12px;
+  --a2ui-font-family-title: var(--font-sans);
+  --a2ui-spacing-s: 8px;
+  --a2ui-spacing-m: 12px;
+  --a2ui-spacing-l: 16px;
+  --a2ui-line-height-body: 1.7;
+}
+
+.chat-a2ui-surface {
+  width: 100%;
+  min-width: 0;
+}
+
+/* @a2ui/react のカスタム要素は connectedCallback で display: contents になるため、
+ * Row 配下に並んだ KPI カードの内側 <section> にのみ横並びの伸縮と最小幅を当てる。
+ * 狭幅でカードがはみ出す場合は Row 側で横スクロール可能にする。 */
+.chat-a2ui-surface a2ui-basic-row {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.chat-a2ui-surface a2ui-basic-row > a2ui-react-kpicard > section {
+  flex: 1 1 0;
+  min-width: 140px;
+}

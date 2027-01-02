@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic UI", sans-serif;
+
+  --color-accent: #1f6b4f;
+  --color-accent-dark: #154a37;
+  --color-accent-soft: #e2ede6;
+
+  --color-ink: #14201a;
+  --color-ink-sub: #4a5a51;
+
+  --color-line: #e1e8e3;
+  --color-line-soft: #edf1ee;
+  --color-line-strong: #cfdcd3;
+
+  --color-canvas: #f5f7f3;
+  --color-alert: #c2410c;
+}
+
+body {
+  @apply bg-canvas font-sans text-ink antialiased;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+}
+
+/* react-markdown が出す素のタグの見た目（Tailwind は見出しや箇条書きの既定の見た目を消すため） */
+.markdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 15px;
+  line-height: 1.8;
+
+  /* ハガキのメッセージの改行を残す（Markdown は1つの改行を空白にするため） */
+  p {
+    white-space: pre-line;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-top: 0.5rem;
+    font-weight: 700;
+  }
+  ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  blockquote {
+    border-left: 3px solid var(--color-line-strong);
+    padding-left: 1rem;
+  }
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  th,
+  td {
+    border: 1px solid var(--color-line);
+    padding: 0.25rem 0.75rem;
+  }
+}

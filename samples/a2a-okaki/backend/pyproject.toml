@@ -1,0 +1,28 @@
+[project]
+name = "a2a-okaki-backend"
+version = "0.1.0"
+description = "画面からの質問を orchestrator に A2A で送り、答えを SSE で返す API"
+requires-python = ">=3.12"
+dependencies = [
+    "a2a-sdk==1.4.1",
+    "fastapi>=0.170.9",
+    "google-auth[requests]>=2.40",
+    "httpx>=0.28.1",
+    "python-dotenv>=1.2.4",
+    "structlog>=26.1.0",
+    "uvicorn>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.2",
+]
+
+[tool.ruff.lint.isort]
+case-sensitive = true
+known-first-party = ["apps", "common", "infrastructure", "main"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
